@@ -51,6 +51,8 @@ rule xenium_celltype_methods_spatial:
             **celltype_transfer_csvs(wildcards)})
     output:
         f"{OUTPUT_DIR}/xenium/anndata/plots/{{sample}}/{CELLTYPE_PLOT}"
+    benchmark:
+        "benchmarks/xenium_celltype_methods_spatial/{sample}.tsv"
     log:
         "logs/celltype_methods/{sample}.log"
     params:
@@ -112,6 +114,8 @@ rule xenium_transfer_obs:
         predictions = lambda wildcards: celltype_transfer_csvs(wildcards)[wildcards.method]
     output:
         touch(f"{OUTPUT_DIR}/xenium/anndata/{{method}}_obs/{{sample}}.done")
+    benchmark:
+        "benchmarks/xenium_transfer_obs/{method}/{sample}.tsv"
     wildcard_constraints:
         method = "|".join(TRANSFER_OBS_COLUMNS),
         sample = "[^/]+"
@@ -142,6 +146,8 @@ rule xenium_transfer_obs_merged:
         predictions = lambda wildcards: CELLTYPE_TRANSFER[wildcards.method].format(group=wildcards.group)
     output:
         touch(f"{OUTPUT_DIR}/xenium/anndata/{{method}}_obs/{{mdir}}/{{group}}.done")
+    benchmark:
+        "benchmarks/xenium_transfer_obs_merged/{method}/{mdir}/{group}.tsv"
     wildcard_constraints:
         method = "|".join(TRANSFER_OBS_COLUMNS),
         mdir = "|".join(TRANSFER_OBS_MERGED_DIRS)

@@ -36,6 +36,8 @@ rule xenium_azimuth_all:
 rule azimuth_reference_download:
     output:
         AZIMUTH_REFERENCE_H5AD
+    benchmark:
+        "benchmarks/azimuth_reference_download/azimuth_reference_download.tsv"
     params:
         url = AZIMUTH.get("reference_url", "")
     shell:
@@ -58,6 +60,8 @@ rule azimuth_reference_export:
         panel = xenium_gene_panel()
     output:
         temp(directory(f"{AZIMUTH_DIR}/reference_mtx"))
+    benchmark:
+        "benchmarks/azimuth_reference_export/azimuth_reference_export.tsv"
     log:
         "logs/azimuth/reference_export.log"
     params:
@@ -89,6 +93,8 @@ rule azimuth_reference_build:
         ref = f"{AZIMUTH_DIR}/reference/ref.Rds",
         annoy = f"{AZIMUTH_DIR}/reference/idx.annoy",
         umap = f"{AZIMUTH_DIR}/reference/reference_umap.png"
+    benchmark:
+        "benchmarks/azimuth_reference_build/azimuth_reference_build.tsv"
     log:
         "logs/azimuth/reference_build.log"
     params:
@@ -113,6 +119,8 @@ rule xenium_azimuth_export:
         h5ad = f"{OUTPUT_DIR}/xenium/anndata/{{sample}}.h5ad"
     output:
         temp(directory(f"{AZIMUTH_DIR}/query_mtx/{{sample}}"))
+    benchmark:
+        "benchmarks/xenium_azimuth_export/{sample}.tsv"
     log:
         "logs/azimuth/export/{sample}.log"
     params:
@@ -136,6 +144,8 @@ rule xenium_azimuth:
         annoy = f"{AZIMUTH_DIR}/reference/idx.annoy"
     output:
         csv = f"{AZIMUTH_DIR}/{{sample}}_predictions.csv"
+    benchmark:
+        "benchmarks/xenium_azimuth/{sample}.tsv"
     log:
         "logs/azimuth/{sample}.log"
     params:
@@ -163,6 +173,8 @@ rule xenium_azimuth_annotate:
         h5ad = f"{OUTPUT_DIR}/xenium/anndata/annotated/{{sample}}.h5ad",
         plots = [f"{OUTPUT_DIR}/xenium/anndata/plots/{{sample}}/{name}"
                  for name in AZIMUTH_PLOTS]
+    benchmark:
+        "benchmarks/xenium_azimuth_annotate/{sample}.tsv"
     log:
         "logs/azimuth/annotate/{sample}.log"
     params:
