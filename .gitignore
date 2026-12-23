@@ -36,3 +36,4 @@ Xenium_Project_Report.pdf
 # Apptainer image of the squidpy-dfs pixi env (rebuild with pixi run build-sif)
 envs/squidpy/*.sif
 envs/squidpy/*.sif.tmp
+benchmarks/
